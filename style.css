@@ -1,0 +1,241 @@
+/* ---------- Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  color: #fff;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- Hero + gradient background ---------- */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: max(100vh, 725px);
+  overflow: hidden;
+  background: linear-gradient(135deg, #f7693a 0%, #f68a62 45%, #f9b59c 100%);
+}
+
+/* faint translucent shapes in the background */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 90px;
+  transform: rotate(45deg);
+  z-index: 0;
+}
+
+.hero::before {
+  width: 520px;
+  height: 520px;
+  top: -330px;
+  left: 60px;
+}
+
+.hero::after {
+  width: 560px;
+  height: 560px;
+  bottom: -330px;
+  left: 520px;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 90px;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-85%);
+  display: flex;
+  gap: 34px;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  background: #2d2d2d;
+  color: #fff;
+  font-weight: 500;
+  border-radius: 50px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+  background: #000;
+  transform: translateY(-2px);
+}
+
+.btn-small {
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.btn-large {
+  padding: 20px 34px;
+  font-size: 19px;
+  margin-top: 28px;
+}
+
+/* ---------- Text content ---------- */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 440px;
+  margin: 105px 0 0 90px;
+}
+
+.hero-content h1 {
+  font-size: 49px;
+  font-weight: 700;
+  line-height: 1.12;
+  width: 440px;
+}
+
+.hero-content p {
+  margin-top: 14px;
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.25;
+  width: 400px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* ---------- Right side artwork ---------- */
+.art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* two darker orange triangles (top-right and bottom-right) */
+.triangle {
+  position: absolute;
+  right: 0;
+  width: 92px;
+  height: 160px;
+  background: #f56a38;
+}
+
+.triangle-top {
+  top: 0;
+  clip-path: polygon(0 48%, 100% 0, 100% 100%);
+}
+
+.triangle-bottom {
+  bottom: 0;
+  height: 155px;
+  clip-path: polygon(0 52%, 100% 0, 100% 100%);
+}
+
+/* white rotated square = the diamond frame (right half goes off-screen) */
+.diamond-frame {
+  position: absolute;
+  width: 467px;
+  height: 467px;
+  right: -122px;
+  top: 50%;
+  background: #fff;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* white border extensions: continue the frame's edges to the page margins
+   so both orange triangles also get a white border */
+.diamond-frame::before,
+.diamond-frame::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+}
+
+/* top: continues the frame's upper-left edge up to the top of the page */
+.diamond-frame::before {
+  left: 0;
+  top: -600px;
+  width: 40px;
+  height: 600px;
+}
+
+/* bottom: continues the frame's lower-left edge down to the bottom of the page */
+.diamond-frame::after {
+  left: 100%;
+  bottom: 0;
+  width: 600px;
+  height: 40px;
+}
+
+/* inner photo window (also rotated, so the photo shows as a diamond) */
+.diamond-photo {
+  position: absolute;
+  inset: 40px;
+  overflow: hidden;
+  background: #c9822b;
+}
+
+/* counter-rotate the photo so it stands upright inside the diamond */
+.diamond-photo img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 142%;
+  height: 142%;
+  object-fit: cover;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 22px 30px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hero-content {
+    margin: 60px 0 0 30px;
+  }
+
+  .hero-content h1 {
+    font-size: 38px;
+    width: auto;
+  }
+
+  .hero-content p {
+    width: auto;
+  }
+
+  .art {
+    opacity: 0.35;
+  }
+}
